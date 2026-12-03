@@ -4,8 +4,8 @@ services:
     build: .
     volumes:
       - ./files:/app/files
-      - ./backgrounds:/app/backgrounds
-      - ./config.toml:/app/config.toml
+      - ./backgrounds:/app/backgrounds:ro
+      - ./config.toml:/app/config.toml:ro
     ports:
       - "127.0.0.1:5000:5000"
     restart: unless-stopped

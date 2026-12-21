@@ -434,9 +434,9 @@ const indexHTML = `<!DOCTYPE html>
 <meta property="og:description" content="Temporary file hosting. Drop a file, get a link.">
 <meta property="og:url" content="https://{{.Vhost}}/">
 <meta property="og:image" content="https://{{.Vhost}}/static/og.png">
-<meta property="og:image:width" content="256">
-<meta property="og:image:height" content="256">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/fist.ico">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">

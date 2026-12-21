@@ -427,6 +427,16 @@ const indexHTML = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HARDFILES</title>
+<meta name="description" content="Temporary file hosting. Drop a file, get a link.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARDFILES">
+<meta property="og:title" content="HARDFILES">
+<meta property="og:description" content="Temporary file hosting. Drop a file, get a link.">
+<meta property="og:url" content="https://{{.Vhost}}/">
+<meta property="og:image" content="https://{{.Vhost}}/static/og.png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/static/fist.ico">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="manifest" href="/static/manifest.webmanifest">
@@ -917,6 +927,7 @@ var indexTpl = template.Must(template.New("index").Parse(indexHTML))
 
 type indexData struct {
 	BgURL string
+	Vhost string
 }
 
 func handleIndex(w http.ResponseWriter, r *http.Request) {
@@ -927,7 +938,7 @@ func handleIndex(w http.ResponseWriter, r *http.Request) {
 	bgURL := pickRandomBg()
 	w.Header().Set("Content-Security-Policy", "default-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com")
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := indexTpl.Execute(w, indexData{BgURL: bgURL}); err != nil {
+	if err := indexTpl.Execute(w, indexData{BgURL: bgURL, Vhost: conf.Vhost}); err != nil {
 		log.Printf("index template: %v", err)
 	}
 }
